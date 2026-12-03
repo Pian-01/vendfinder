@@ -5,6 +5,8 @@ const path = require("path");
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
+const FRONTEND_DIR = path.join(__dirname, "vendfinder");
+
 app.disable("x-powered-by");
 
 // Validasi konfigurasi URL
@@ -43,17 +45,16 @@ async function fetchJson(url) {
     return response.json();
 }
 
-// Frontend
 app.get(["/", "/index.html"], (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
+    res.sendFile(path.join(FRONTEND_DIR, "index.html"));
 });
 
 app.get("/style.css", (req, res) => {
-    res.sendFile(path.join(__dirname, "style.css"));
+    res.sendFile(path.join(FRONTEND_DIR, "style.css"));
 });
 
 app.get("/script.js", (req, res) => {
-    res.sendFile(path.join(__dirname, "script.js"));
+    res.sendFile(path.join(FRONTEND_DIR, "script.js"));
 });
 
 // Pencarian vending
